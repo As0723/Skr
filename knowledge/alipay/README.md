@@ -22,14 +22,14 @@
 | `ALIPAY_KEY_TYPE` | 密钥格式；默认 `PKCS8`，若密钥为 PKCS1 请设置为 `PKCS1` |
 | `ALIPAY_NOTIFY_URL` | 可选；默认 `https://kb.ls0723.cn/api/alipay/notify` |
 
-**私钥和支付宝公钥不得提交到 GitHub、网页前端或聊天消息中。** 仅通过 Vercel 环境变量安全配置。请确认支付宝开放平台中的应用公钥与这里使用的应用私钥为同一对密钥。
+**私钥和支付宝公钥不得提交到 GitHub、网页前端或聊天消息中。** 仅通过 Vercel 环境变量安全配置；在 Vercel 页面添加时选择 Sensitive/Encrypted（敏感加密）类型。请确认支付宝开放平台中的应用公钥与这里使用的应用私钥为同一对密钥。
 
 ## 上线前条件
 
 1. AppID 对应应用已签约并开通当面付产品权限。
 2. 应用加签方式为 RSA2。
 3. 应用私钥和支付宝公钥正确，密钥格式与 `ALIPAY_KEY_TYPE` 一致。
-4. `kb.ls0723.cn` DNS 已指向本 Vercel 项目，HTTPS 可用。
+4. `kb.ls0723.cn` DNS 已指向本 Vercel 项目，HTTPS 可用。当前 Vercel 检测到该域名 DNS 尚未正确配置；在 Cloudflare 添加 `CNAME`：名称 `kb`，目标 `14ef1ef6f87f8398.vercel-dns-017.com`，代理状态选 `DNS only`（灰云），TTL 选 Auto。只改 `kb` 这条记录，不要改 `ls0723.cn` 根域名现有记录。
 5. 支付宝后台允许当前应用调用 `alipay.trade.precreate`。
 
 ## 安全与订单状态
