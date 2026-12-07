@@ -1,0 +1,14 @@
+{
+  "name": "skr-alipay-cashier",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node -e \"console.log('Deploy with Vercel')\""
+  },
+  "dependencies": {
+    "alipay-sdk": "^4.14.0"
+  }
+}
