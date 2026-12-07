@@ -1,4 +1,4 @@
-const { getAlipayClient, sendJson } = require('./_client');
+const { getAlipayClient, sendJson } = require('../../lib/alipay');
 
 module.exports = async function handler(req, res) {
   if (req.method !== 'GET') {
