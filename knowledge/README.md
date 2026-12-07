@@ -13,7 +13,7 @@
 在仓库根目录运行：
 
 ```bash
-./scripts/kb-search.sh "Python"
+bash scripts/kb-search.sh "Python"
 ```
 
 也可以直接搜索：
