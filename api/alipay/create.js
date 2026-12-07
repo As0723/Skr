@@ -1,4 +1,4 @@
-const { getAlipayClient, required, sendJson } = require('./_client');
+const { getAlipayClient, required, sendJson } = require('../../lib/alipay');
 
 function amountToCents(value) {
   if (typeof value !== 'string' && typeof value !== 'number') return null;
