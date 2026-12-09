@@ -7,7 +7,7 @@ module.exports = async function handler(req, res) {
   }
 
   const orderNo = String(req.query && req.query.out_trade_no || '');
-  if (!/^SKR\\d{13}[A-Z0-9]{6}$/.test(orderNo)) {
+  if (!/^SKR\d{13}[A-Z0-9]{6}$/.test(orderNo)) {
     return sendJson(res, 400, { error: '订单编号无效。' });
   }
 

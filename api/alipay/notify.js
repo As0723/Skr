@@ -13,7 +13,7 @@ module.exports = async function handler(req, res) {
     const validSignature = sdk.checkNotifySignV2(params);
     const appIdMatches = String(params.app_id || '') === required('ALIPAY_APP_ID');
     const amount = Number(params.total_amount);
-    const validOrder = /^SKR\\d{13}[A-Z0-9]{6}$/.test(String(params.out_trade_no || ''));
+    const validOrder = /^SKR\d{13}[A-Z0-9]{6}$/.test(String(params.out_trade_no || ''));
 
     if (!validSignature || !appIdMatches || !validOrder || !Number.isFinite(amount) || amount <= 0) {
       console.warn('Rejected Alipay notification: signature or order fields invalid');

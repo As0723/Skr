@@ -3,7 +3,7 @@ const { getAlipayClient, required, sendJson } = require('../../lib/alipay');
 function amountToCents(value) {
   if (typeof value !== 'string' && typeof value !== 'number') return null;
   const raw = String(value).trim();
-  if (!/^\\d{1,6}(?:\\.\\d{1,2})?$/.test(raw)) return null;
+  if (!/^\d{1,6}(?:\.\d{1,2})?$/.test(raw)) return null;
   const [yuan, fraction = ''] = raw.split('.');
   const cents = Number(yuan) * 100 + Number((fraction + '00').slice(0, 2));
   if (!Number.isSafeInteger(cents) || cents < 1 || cents > 10000000) return null;
