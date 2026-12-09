@@ -6,7 +6,7 @@
   const order = document.querySelector('#result-order');
   order.textContent = orderNo ? '订单号：' + orderNo : '未找到订单编号';
 
-  if (!/^SKR\\d{13}[A-Z0-9]{6}$/.test(orderNo)) {
+  if (!/^SKR\d{13}[A-Z0-9]{6}$/.test(orderNo)) {
     title.textContent = '无法识别订单';
     message.textContent = '请返回网站重新发起付款。';
     return;
