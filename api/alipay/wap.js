@@ -37,7 +37,7 @@ module.exports = async function handler(req, res) {
       }
     });
 
-    if (typeof paymentUrl !== 'string' || !/^https:\\/\\//i.test(paymentUrl)) {
+    if (typeof paymentUrl !== 'string' || !paymentUrl.startsWith('https://')) {
       throw new Error('Alipay SDK did not return a valid payment URL');
     }
     return sendJson(res, 200, { paymentUrl, orderNo, amount });
