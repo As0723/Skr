@@ -6,7 +6,8 @@
     "node": "26.x"
   },
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "check": "node --check api/alipay/wap.js && node --check mobile-pay.js && node --check pay-result.js"
   },
   "dependencies": {
     "alipay-sdk": "^4.14.0"
