@@ -6,7 +6,7 @@
     "node": "26.x"
   },
   "scripts": {
-    "start": "node -e \"console.log('Deploy with Vercel')\""
+    "start": "node server.js"
   },
   "dependencies": {
     "alipay-sdk": "^4.14.0"
