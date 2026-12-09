@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/pay",
+      "destination": "https://skr-payment-center-ovvvo95588-7001.vercel.app/api/pay"
+    }
+  ]
 }
