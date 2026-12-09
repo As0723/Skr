@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10172a">
+  <title>付款结果 · SKR</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/mobile.css">
+</head>
+<body>
+  <main class="payment-result-shell">
+    <section class="payment-result-card">
+      <div class="result-mark" aria-hidden="true">S</div>
+      <p class="mobile-pay-kicker">SKR / PAYMENT STATUS</p>
+      <h1 id="result-title">正在核验付款结果</h1>
+      <p id="result-message">正在向支付宝查询订单状态，请不要关闭页面。</p>
+      <p class="result-order" id="result-order"></p>
+      <a class="mobile-pay-button result-home" href="/">返回 SKR 支付中心</a>
+    </section>
+  </main>
+  <script src="/pay-result.js"></script>
+</body>
+</html>

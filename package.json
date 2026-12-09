@@ -3,10 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": "26.x"
+    "node": "22.x"
   },
   "scripts": {
-    "start": "node -e \"console.log('Deploy with Vercel')\""
+    "start": "node server.js",
+    "check": "node --check api/alipay/create.js && node --check api/alipay/notify.js && node --check api/alipay/status.js && node --check api/alipay/wap.js && node --check api/alipay/vibe.js && node --check lib/alipay.js && node --check app.js && node --check mobile-pay.js && node --check pay-result.js"
   },
   "dependencies": {
     "alipay-sdk": "^4.14.0"
