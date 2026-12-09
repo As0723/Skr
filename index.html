@@ -74,6 +74,21 @@
         <p class="mobile-pay-hint" id="mobile-pay-hint" role="status">订单由服务器生成，支付结果以支付宝服务器核验为准。</p>
       </form>
     </section>
+    <section class="mobile-pay-card" id="vibe-pay">
+      <div class="mobile-pay-heading">
+        <span class="mobile-pay-kicker">VIBE PAY · AI WEB APP</span>
+        <h2>AI 网页应用收款</h2>
+        <p>通过支付宝 Vibe Pay 网页应用收款流程完成订单支付，适用于电脑网页和手机浏览器。</p>
+      </div>
+      <form class="mobile-pay-form" method="POST" action="/api/alipay/vibe">
+        <label class="field-label" for="vibe-amount">付款金额 <small>人民币 CNY</small></label>
+        <div class="mobile-amount-wrap"><span>¥</span><input id="vibe-amount" name="amount" type="number" min="0.01" max="100000" step="0.01" inputmode="decimal" placeholder="输入金额" required></div>
+        <label class="field-label" for="vibe-subject">订单说明 <small>选填</small></label>
+        <input id="vibe-subject" name="subject" type="text" maxlength="80" placeholder="AI 服务或商品说明">
+        <button class="mobile-pay-button" type="submit">使用 Vibe Pay 付款 <span>→</span></button>
+        <p class="mobile-pay-hint">服务端生成签名支付表单；付款结果以支付宝异步通知或服务端查单为准。</p>
+      </form>
+    </section>
   </main>
 
   <footer><span>© 2026 SKR PAYMENT CENTER</span><span>请核对金额与付款备注后再完成支付</span><a href="https://open.alipay.com/" target="_blank" rel="noreferrer">支付宝开放平台 ↗</a></footer>
