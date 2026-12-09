@@ -8,7 +8,8 @@
   "scripts": {
     "start": "node server.js",
     "check": "node --check api/alipay/create.js && node --check api/alipay/notify.js && node --check api/alipay/status.js && node --check api/alipay/wap.js && node --check lib/alipay.js && node --check app.js && node --check mobile-pay.js && node --check pay-result.js",
-    "alipay:install": "npx -y @alipay/alipay-aipay@latest install"
+    "alipay:install": "npx -y @alipay/alipay-aipay@latest install",
+    "alipay:skill:read": "node -e \"process.stdout.write(require('fs').readFileSync('/home/node/.agents/skills/alipay-aipay/SKILL.md','utf8'))\""
   },
   "dependencies": {
     "alipay-sdk": "^4.14.0"
