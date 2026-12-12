@@ -18,12 +18,15 @@ module.exports = async function handler(req, res) {
     });
     const data = result && result.data ? result.data : result;
     const tradeStatus = data && data.trade_status;
+    const appIdMatches = String(data && data.app_id || '') === String(process.env.ALIPAY_APP_ID || '');
+    const orderMatches = String(data && data.out_trade_no || '') === orderNo;
 
-    if (String(data && data.code) !== '10000') {
+    if (String(data && data.code) !== '10000' || !appIdMatches || !orderMatches) {
       const notFound = data && data.sub_code === 'ACQ.TRADE_NOT_EXIST';
       return sendJson(res, 200, {
         status: notFound ? 'WAIT_BUYER_PAY' : 'UNKNOWN',
-        message: notFound ? '等待扫码支付' : '暂时无法查询，请稍后重试'
+        paid: false,
+        message: notFound ? '等待扫码支付' : '暂时无法核实订单，请稍后重试'
       });
     }
 
