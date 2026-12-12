@@ -34,7 +34,7 @@ module.exports = async function handler(req, res) {
     const rawPayload = JSON.stringify(payload);
     const db = getPool();
     await db.query(
-      'INSERT INTO xd_open_orders (out_trade_no, request_id, request_body, amount_fen, channel) VALUES ($1,$2,$3,$4,$5)',
+      'INSERT INTO xiaodou.xd_open_orders (out_trade_no, request_id, request_body, amount_fen, channel) VALUES ($1,$2,$3,$4,$5)',
       [outTradeNo, requestId, rawPayload, fen, channel]
     );
     const result = await callPlatform('POST', '/api/open/v1/payments', payload, requestId);
@@ -42,7 +42,7 @@ module.exports = async function handler(req, res) {
     const qrPayload = qrCode || result.payUrl;
     const qrImage = qrPayload ? await QRCode.toDataURL(qrPayload, { width: 280, margin: 2, errorCorrectionLevel: 'M' }) : null;
     await db.query(
-      'UPDATE xd_open_orders SET status=$2, open_order_id=$3, expire_at=$4, fee_projection=$5, updated_at=NOW() WHERE out_trade_no=$1',
+      'UPDATE xiaodou.xd_open_orders SET status=$2, open_order_id=$3, expire_at=$4, fee_projection=$5, updated_at=NOW() WHERE out_trade_no=$1',
       [outTradeNo, result.status || 'CREATED', result.openOrderId || null, result.expireAt || null, result.feeProjection ? JSON.stringify(result.feeProjection) : null]
     );
     return sendJson(res, 200, {
