@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11172d">
+  <meta name="description" content="SKR 小豆开放支付收银台">
+  <title>SKR · 小豆支付</title>
+  <link rel="stylesheet" href="/xiaodou.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="返回 SKR 支付中心"><span class="brand-icon">S</span><span>SKR<span class="brand-dot">.</span></span></a>
+    <span class="secure-label"><i></i> SECURE PAYMENT</span>
+  </header>
+  <main class="layout">
+    <section class="story">
+      <div class="eyebrow">SKR / XIAODOU OPEN PLATFORM</div>
+      <h1>让每一次<br><span>付款都清晰可见。</span></h1>
+      <p>填写金额，选择支付方式。订单由 SKR 服务端创建，支付结果以小豆平台验签通知及服务端查单为准。</p>
+      <div class="chips"><span>RSA2 签名</span><span>异步通知验签</span><span>订单状态核验</span></div>
+      <div class="orbit">
+        <div class="orbit-line line-a"></div><div class="orbit-line line-b"></div><div class="orbit-line line-c"></div>
+        <div class="orbit-core"><b>SKR</b><small>PAYMENT / TRUST</small></div>
+        <i class="orbit-node node-a"></i><i class="orbit-node node-b"></i><i class="orbit-node node-c"></i>
+      </div>
+      <div class="story-foot"><span>PAYMENT EXPERIENCE</span><span>BUILT FOR CLARITY ✳</span></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><div><small>NEW PAYMENT</small><h2>创建付款订单</h2></div><span class="platform-mark">XD</span></div>
+      <form id="xd-form">
+        <label for="xd-amount">付款金额 <small>人民币 CNY</small></label>
+        <div class="amount-wrap"><span>¥</span><input id="xd-amount" name="amount" inputmode="decimal" autocomplete="off" placeholder="0.00" maxlength="10" required></div>
+        <div class="quick-amounts">
+          <button type="button" data-amount="10">¥10</button><button type="button" data-amount="20">¥20</button>
+          <button type="button" data-amount="50">¥50</button><button type="button" data-amount="100">¥100</button>
+        </div>
+        <label for="xd-note">付款备注 <small>选填</small></label>
+        <input class="text-input" id="xd-note" name="note" maxlength="80" placeholder="商品、订单或服务说明">
+        <label for="xd-channel">支付方式</label>
+        <select id="xd-channel" name="channel"><option value="ALIPAY_H5">支付宝</option><option value="WECHAT_H5">微信支付</option></select>
+        <button class="submit" id="xd-submit" type="submit"><span>生成安全付款订单</span><b>↗</b></button>
+        <p class="hint" id="xd-hint" role="status">订单金额以服务端校验结果为准。</p>
+      </form>
+      <section class="order-view" id="xd-order" hidden aria-live="polite">
+        <div class="order-status"><i></i><span id="xd-status">等待付款</span><small id="xd-countdown"></small></div>
+        <h3>请扫码完成付款</h3>
+        <strong class="order-amount" id="xd-order-amount">¥0.00</strong>
+        <div class="qr-box"><img id="xd-qr" alt="本订单付款二维码"></div>
+        <p class="qr-help">请使用对应支付 App 扫码。手机用户也可以打开下方付款页面。</p>
+        <a class="pay-link" id="xd-pay-link" href="#" target="_blank" rel="noopener noreferrer">打开平台收银页 ↗</a>
+        <div class="order-number"><span>订单编号</span><code id="xd-order-no"></code><button id="xd-copy" type="button">复制</button></div>
+        <button class="again" id="xd-again" type="button">创建另一笔付款</button>
+      </section>
+      <section class="success-view" id="xd-success" hidden aria-live="polite">
+        <div class="success-icon">✓</div><small>PAYMENT CONFIRMED</small><h3>付款成功</h3>
+        <strong id="xd-success-amount">¥0.00</strong><p>服务端已核验小豆平台支付状态。</p>
+        <button id="xd-finish" type="button">完成</button>
+      </section>
+      <div class="panel-foot"><span>◆ 支付状态以服务端核验为准</span><span>POWERED BY XIAODOU</span></div>
+    </section>
+  </main>
+  <footer><span>© 2026 SKR PAYMENT CENTER</span><a href="https://ls0723.cn/">返回 SKR 首页 ↗</a></footer>
+  <script src="/xiaodou.js"></script>
+</body>
+</html>
