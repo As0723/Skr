@@ -1,8 +1,7 @@
 'use strict';
-const { config, getPool, sendJson, verifyWebhook, webhookHeaders, readRawBody } = require('../../lib/xiaodou');
+const { config, getPool, verifyWebhook, webhookHeaders, readRawBody } = require('../../lib/xiaodou');
 
-module.exports.config = { api: { bodyParser: false } };
-module.exports = async function handler(req, res) {
+async function handler(req, res) {
   if (req.method !== 'POST') {
     res.statusCode = 405;
     res.setHeader('Allow', 'POST');
@@ -34,21 +33,19 @@ module.exports = async function handler(req, res) {
       'INSERT INTO xd_processed_events (event_id,event_type,out_trade_no,payload) VALUES ($1,$2,$3,$4) ON CONFLICT (event_id) DO NOTHING RETURNING event_id',
       [payload.eventId, payload.eventType, payload.outTradeNo, JSON.stringify(payload)]
     );
-    if (inserted.rowCount) {
-      if (payload.eventType.startsWith('PAYMENT_')) {
-        const next = payload.eventType === 'PAYMENT_SUCCEEDED' ? 'SUCCEEDED'
-          : payload.eventType === 'PAYMENT_CLOSED' ? 'CLOSED' : 'FAILED';
-        const updated = await client.query(
-          `UPDATE xd_open_orders
-             SET status = CASE WHEN $2='SUCCEEDED' THEN 'SUCCEEDED'
-                               WHEN status='SUCCEEDED' THEN status
-                               ELSE $2 END,
-                 last_event_id=$3, updated_at=NOW()
-           WHERE out_trade_no=$1`,
-          [payload.outTradeNo, next, payload.eventId]
-        );
-        if (!updated.rowCount) throw new Error('Webhook references an unknown local order');
-      }
+    if (inserted.rowCount && payload.eventType.startsWith('PAYMENT_')) {
+      const next = payload.eventType === 'PAYMENT_SUCCEEDED' ? 'SUCCEEDED'
+        : payload.eventType === 'PAYMENT_CLOSED' ? 'CLOSED' : 'FAILED';
+      const updated = await client.query(
+        `UPDATE xd_open_orders
+           SET status = CASE WHEN $2='SUCCEEDED' THEN 'SUCCEEDED'
+                             WHEN status='SUCCEEDED' THEN status
+                             ELSE $2 END,
+               last_event_id=$3, updated_at=NOW()
+         WHERE out_trade_no=$1`,
+        [payload.outTradeNo, next, payload.eventId]
+      );
+      if (!updated.rowCount) throw new Error('Webhook references an unknown local order');
     }
     await client.query('COMMIT');
     res.statusCode = 200;
@@ -64,4 +61,6 @@ module.exports = async function handler(req, res) {
   } finally {
     if (client) client.release();
   }
-};
+}
+handler.config = { api: { bodyParser: false } };
+module.exports = handler;
