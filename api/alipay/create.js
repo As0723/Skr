@@ -1,3 +1,4 @@
+const crypto = require('crypto');
 const { getAlipayClient, required, sendJson } = require('../../lib/alipay');
 
 function amountToCents(value) {
@@ -24,7 +25,7 @@ module.exports = async function handler(req, res) {
 
     const amount = (cents / 100).toFixed(2);
     const note = String((req.body && req.body.note) || '自定义付款').trim().replace(/[<>]/g, '').slice(0, 40) || '自定义付款';
-    const orderNo = `SKR${Date.now()}${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const orderNo = `SKR${Date.now()}${crypto.randomBytes(4).toString('hex').slice(0, 6).toUpperCase()}`;
     const notifyUrl = process.env.ALIPAY_NOTIFY_URL || 'https://ls0723.cn/api/alipay/notify';
 
     const sdk = getAlipayClient();

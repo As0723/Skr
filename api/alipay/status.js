@@ -18,10 +18,9 @@ module.exports = async function handler(req, res) {
     });
     const data = result && result.data ? result.data : result;
     const tradeStatus = data && data.trade_status;
-    const appIdMatches = String(data && data.app_id || '') === String(process.env.ALIPAY_APP_ID || '');
     const orderMatches = String(data && data.out_trade_no || '') === orderNo;
 
-    if (String(data && data.code) !== '10000' || !appIdMatches || !orderMatches) {
+    if (String(data && data.code) !== '10000' || !orderMatches) {
       const notFound = data && data.sub_code === 'ACQ.TRADE_NOT_EXIST';
       return sendJson(res, 200, {
         status: notFound ? 'WAIT_BUYER_PAY' : 'UNKNOWN',

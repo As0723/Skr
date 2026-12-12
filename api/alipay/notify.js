@@ -29,7 +29,6 @@ module.exports = async function handler(req, res) {
     const trade = queryResult && queryResult.data ? queryResult.data : queryResult;
     const queryMatches = trade
       && String(trade.code) === '10000'
-      && String(trade.app_id || '') === required('ALIPAY_APP_ID')
       && String(trade.out_trade_no || '') === String(params.out_trade_no)
       && String(trade.total_amount || '') === String(params.total_amount)
       && String(trade.trade_no || '') === String(params.trade_no || '');
