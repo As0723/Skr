@@ -17,7 +17,7 @@
 | `XD_APP_ID` | 小豆应用标识 |
 | `XD_KEY_ID` | 上传商户公钥后平台回显的商户 `mkid_...` |
 | `XD_PRIVATE_KEY_PEM` | 商户 RSA2 私钥，仅服务端保存 |
-| `XD_DATABASE_URL` | PostgreSQL 连接串 |
+| `XD_DATABASE_URL` | PostgreSQL 连接串；Supabase/Vercel Serverless 请用 Supabase **Transaction pooler** 连接串（端口 6543），添加 `sslmode=require` |
 | `XD_TRADE_SCOPE` | 可选：`PHYSICAL_FACE_TO_FACE` 或 `CARD_VIRTUAL`，必须与门户申报范围一致 |
 | `XD_TIME_EXPIRE_SECONDS` | 可选：300–86400 秒 |
 
@@ -25,7 +25,7 @@
 
 ## 数据库
 
-先在 PostgreSQL 执行 `db/xiaodou-schema.sql`。订单状态与事件去重使用持久化表；webhook 的 eventId 去重和订单状态迁移在同一数据库事务中完成。
+先在 PostgreSQL 执行 `db/xiaodou-schema.sql`。订单状态与事件去重使用持久化表；webhook 的 eventId 去重和订单状态迁移在同一数据库事务中完成。Vercel Serverless 数据库连接池上限为 1；数据库连接只在服务端，表已启用 RLS 且不授予浏览器角色访问。
 
 ## 门户必须人工完成
 
