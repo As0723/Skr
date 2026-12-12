@@ -30,14 +30,14 @@ async function handler(req, res) {
     client = await getPool().connect();
     await client.query('BEGIN');
     const inserted = await client.query(
-      'INSERT INTO xd_processed_events (event_id,event_type,out_trade_no,payload) VALUES ($1,$2,$3,$4) ON CONFLICT (event_id) DO NOTHING RETURNING event_id',
+      'INSERT INTO xiaodou.xd_processed_events (event_id,event_type,out_trade_no,payload) VALUES ($1,$2,$3,$4) ON CONFLICT (event_id) DO NOTHING RETURNING event_id',
       [payload.eventId, payload.eventType, payload.outTradeNo, JSON.stringify(payload)]
     );
     if (inserted.rowCount && payload.eventType.startsWith('PAYMENT_')) {
       const next = payload.eventType === 'PAYMENT_SUCCEEDED' ? 'SUCCEEDED'
         : payload.eventType === 'PAYMENT_CLOSED' ? 'CLOSED' : 'FAILED';
       const updated = await client.query(
-        `UPDATE xd_open_orders
+        `UPDATE xiaodou.xd_open_orders
            SET status = CASE WHEN $2='SUCCEEDED' THEN 'SUCCEEDED'
                              WHEN status='SUCCEEDED' THEN status
                              ELSE $2 END,
