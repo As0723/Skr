@@ -22,3 +22,10 @@ CREATE TABLE IF NOT EXISTS xd_processed_events (
   payload JSONB NOT NULL
 );
 CREATE INDEX IF NOT EXISTS xd_processed_events_order_idx ON xd_processed_events(out_trade_no, received_at DESC);
+
+-- Tables are only accessed by the trusted server connection.
+-- RLS blocks browser/API roles; do not add anon/authenticated policies here.
+ALTER TABLE xd_open_orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE xd_processed_events ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON TABLE xd_open_orders FROM anon, authenticated;
+REVOKE ALL ON TABLE xd_processed_events FROM anon, authenticated;
