@@ -25,7 +25,7 @@
 
 ## 数据库
 
-先在 PostgreSQL 执行 `db/xiaodou-schema.sql`。订单状态与事件去重使用持久化表；webhook 的 eventId 去重和订单状态迁移在同一数据库事务中完成。Vercel Serverless 数据库连接池上限为 1；数据库连接只在服务端，表已启用 RLS 且不授予浏览器角色访问。
+先在 PostgreSQL 的独立 `xiaodou` schema 中执行 `db/xiaodou-schema.sql`。订单状态与事件去重使用持久化表；webhook 的 eventId 去重和订单状态迁移在同一数据库事务中完成。Vercel Serverless 数据库连接池上限为 1；数据库连接只在服务端，表已启用 RLS 且不授予浏览器角色访问。
 
 ## 门户必须人工完成
 
