@@ -10,12 +10,12 @@ module.exports = async function handler(req, res) {
   if (!/^[A-Za-z0-9_-]{6,64}$/.test(orderNo)) return sendJson(res, 400, { error: '订单编号无效。' });
   try {
     const db = getPool();
-    const local = await db.query('SELECT out_trade_no, amount_fen, status FROM xd_open_orders WHERE out_trade_no=$1', [orderNo]);
+    const local = await db.query('SELECT out_trade_no, amount_fen, status FROM xiaodou.xd_open_orders WHERE out_trade_no=$1', [orderNo]);
     if (!local.rowCount) return sendJson(res, 404, { error: '订单不存在。' });
     const result = await callPlatform('GET', '/api/open/v1/payments/' + encodeURIComponent(orderNo));
     const status = String(result.status || 'UNKNOWN');
     await db.query(
-      'UPDATE xd_open_orders SET status=$2, open_order_id=COALESCE($3,open_order_id), expire_at=COALESCE($4,expire_at), fee_projection=COALESCE($5,fee_projection), updated_at=NOW() WHERE out_trade_no=$1',
+      'UPDATE xiaodou.xd_open_orders SET status=$2, open_order_id=COALESCE($3,open_order_id), expire_at=COALESCE($4,expire_at), fee_projection=COALESCE($5,fee_projection), updated_at=NOW() WHERE out_trade_no=$1',
       [orderNo, status, result.openOrderId || null, result.expireAt || null, result.feeProjection ? JSON.stringify(result.feeProjection) : null]
     );
     return sendJson(res, 200, {
