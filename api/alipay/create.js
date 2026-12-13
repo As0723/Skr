@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { getAlipayClient, required, sendJson } = require('../../lib/alipay');
+const { readJsonBody } = require('../../lib/request-body');
 
 function amountToCents(value) {
   if (typeof value !== 'string' && typeof value !== 'number') return null;
@@ -18,13 +19,14 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const cents = amountToCents(req.body && req.body.amount);
+    const body = await readJsonBody(req);
+    const cents = amountToCents(body.amount);
     if (cents === null) {
       return sendJson(res, 400, { error: '请输入 0.01 至 100000.00 元，最多两位小数。' });
     }
 
     const amount = (cents / 100).toFixed(2);
-    const note = String((req.body && req.body.note) || '自定义付款').trim().replace(/[<>]/g, '').slice(0, 40) || '自定义付款';
+    const note = String(body.note || '自定义付款').trim().replace(/[<>]/g, '').slice(0, 40) || '自定义付款';
     const orderNo = `SKR${Date.now()}${crypto.randomBytes(4).toString('hex').slice(0, 6).toUpperCase()}`;
     const notifyUrl = process.env.ALIPAY_NOTIFY_URL || 'https://ls0723.cn/api/alipay/notify';
 

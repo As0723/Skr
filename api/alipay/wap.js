@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { getAlipayClient, sendJson } = require('../../lib/alipay');
+const { readJsonBody } = require('../../lib/request-body');
 
 function parseAmount(value) {
   const raw = String(value ?? '').trim();
@@ -16,10 +17,11 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const amount = parseAmount(req.body && req.body.amount);
+    const body = await readJsonBody(req);
+    const amount = parseAmount(body.amount);
     if (!amount) return sendJson(res, 400, { error: '请输入 0.01 至 100000.00 元，最多两位小数。' });
 
-    const note = String(req.body && req.body.note || '').trim().replace(/[<>]/g, '').slice(0, 80);
+    const note = String(body.note || '').trim().replace(/[<>]/g, '').slice(0, 80);
     const orderNo = 'SKR' + Date.now().toString().slice(-13) + crypto.randomBytes(3).toString('hex').toUpperCase();
     const siteUrl = (process.env.PUBLIC_SITE_URL || 'https://ls0723.cn').replace(/\/$/, '');
     const notifyUrl = process.env.ALIPAY_NOTIFY_URL || siteUrl + '/api/alipay/notify';
