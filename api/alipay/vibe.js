@@ -1,5 +1,6 @@
 const crypto = require('crypto');
 const { getAlipayClient, sendJson } = require('../../lib/alipay');
+const { readJsonBody } = require('../../lib/request-body');
 
 function parseAmount(value) {
   const raw = String(value ?? '').trim();
@@ -16,14 +17,15 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    const amount = parseAmount(req.body && req.body.amount);
+    const body = await readJsonBody(req);
+    const amount = parseAmount(body.amount);
     if (!amount) {
       res.statusCode = 400;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
       return res.end('<!doctype html><meta charset="utf-8"><p>付款金额无效，请返回网站重新输入。</p>');
     }
 
-    const subject = String(req.body && (req.body.subject || req.body.note) || 'SKR AI 网页应用付款')
+    const subject = String(body.subject || body.note || 'SKR AI 网页应用付款')
       .replace(/[<>"]/g, '')
       .replace(/[\r\n\t]/g, ' ')
       .trim()
