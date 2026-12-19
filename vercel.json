@@ -3,6 +3,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/skipai",
+      "destination": "https://pay-page-seven.vercel.app/skipai/"
+    },
+    {
+      "source": "/skipai/:path*",
+      "destination": "https://pay-page-seven.vercel.app/skipai/:path*"
+    },
+    {
       "source": "/pay",
       "destination": "https://skr-payment-center-ovvvo95588-7001.vercel.app/api/pay"
     }
