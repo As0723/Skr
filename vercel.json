@@ -4,11 +4,11 @@
   "rewrites": [
     {
       "source": "/skipai",
-      "destination": "https://pay-page-seven.vercel.app/skipai/"
+      "destination": "https://pay-page-git-main-ovvvo95588-7001.vercel.app/skipai/"
     },
     {
       "source": "/skipai/:path*",
-      "destination": "https://pay-page-seven.vercel.app/skipai/:path*"
+      "destination": "https://pay-page-git-main-ovvvo95588-7001.vercel.app/skipai/:path*"
     },
     {
       "source": "/pay",
